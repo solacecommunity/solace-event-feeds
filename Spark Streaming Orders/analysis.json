@@ -1,0 +1,281 @@
+{
+  "messages": {
+    "Order_Placed": {
+      "send": [
+        {
+          "topicName": "solace/spark/stream/orders",
+          "topicParameters": {},
+          "message": {
+            "name": "Order_Placed",
+            "title": "Order Placed",
+            "description": "An order placed by a customer. The first four fields (orderId, customerId, item, amount) match the schema used in the codelab; the rest are extra fields to explore.",
+            "contentType": "application/json",
+            "schemaFormat": "application/vnd.aai.asyncapi+json;version=2.5.0",
+            "payload": {
+              "$schema": "https://json-schema.org/draft/2020-12/schema",
+              "title": "Order",
+              "description": "A customer order.",
+              "type": "object",
+              "required": [
+                "orderId",
+                "customerId",
+                "item",
+                "amount"
+              ],
+              "properties": {
+                "orderId": {
+                  "type": "string",
+                  "format": "uuid",
+                  "description": "Unique identifier of the order",
+                  "x-parser-schema-id": "<anonymous-schema-1>"
+                },
+                "customerId": {
+                  "type": "string",
+                  "description": "Identifier of the customer, for example cust-4821",
+                  "x-parser-schema-id": "<anonymous-schema-2>"
+                },
+                "item": {
+                  "type": "string",
+                  "description": "Product ordered",
+                  "enum": [
+                    "widget",
+                    "gadget",
+                    "gizmo",
+                    "sprocket",
+                    "flange",
+                    "bracket",
+                    "coupling",
+                    "valve"
+                  ],
+                  "x-parser-schema-id": "<anonymous-schema-3>"
+                },
+                "amount": {
+                  "type": "number",
+                  "description": "Order total in the order currency",
+                  "x-parser-schema-id": "<anonymous-schema-4>"
+                },
+                "quantity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "Number of units ordered",
+                  "x-parser-schema-id": "<anonymous-schema-5>"
+                },
+                "currency": {
+                  "type": "string",
+                  "description": "ISO 4217 currency code of the order total",
+                  "enum": [
+                    "USD",
+                    "CAD",
+                    "EUR",
+                    "GBP"
+                  ],
+                  "x-parser-schema-id": "<anonymous-schema-6>"
+                },
+                "status": {
+                  "type": "string",
+                  "description": "Order status",
+                  "enum": [
+                    "placed",
+                    "paid",
+                    "shipped",
+                    "delivered",
+                    "cancelled"
+                  ],
+                  "x-parser-schema-id": "<anonymous-schema-7>"
+                },
+                "channel": {
+                  "type": "string",
+                  "description": "Sales channel the order came through",
+                  "enum": [
+                    "web",
+                    "mobile",
+                    "store",
+                    "partner"
+                  ],
+                  "x-parser-schema-id": "<anonymous-schema-8>"
+                },
+                "region": {
+                  "type": "string",
+                  "description": "Sales region",
+                  "enum": [
+                    "amer",
+                    "emea",
+                    "apac"
+                  ],
+                  "x-parser-schema-id": "<anonymous-schema-9>"
+                },
+                "orderedAt": {
+                  "type": "integer",
+                  "description": "When the order was placed, in epoch milliseconds",
+                  "x-parser-schema-id": "<anonymous-schema-10>"
+                },
+                "shippingAddress": {
+                  "type": "object",
+                  "description": "Where the order ships to",
+                  "properties": {
+                    "city": {
+                      "type": "string",
+                      "description": "City",
+                      "x-parser-schema-id": "<anonymous-schema-12>"
+                    },
+                    "country": {
+                      "type": "string",
+                      "description": "ISO 3166-1 alpha-2 country code",
+                      "x-parser-schema-id": "<anonymous-schema-13>"
+                    },
+                    "postalCode": {
+                      "type": "string",
+                      "description": "Postal or ZIP code",
+                      "x-parser-schema-id": "<anonymous-schema-14>"
+                    }
+                  },
+                  "x-parser-schema-id": "<anonymous-schema-11>"
+                }
+              },
+              "x-parser-schema-id": "Order"
+            }
+          },
+          "servers": {},
+          "bindings": {}
+        }
+      ],
+      "receive": [],
+      "hasPayload": true,
+      "schema": "Order"
+    }
+  },
+  "schemas": {
+    "Order": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "Order",
+      "description": "A customer order.",
+      "type": "object",
+      "required": [
+        "orderId",
+        "customerId",
+        "item",
+        "amount"
+      ],
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Unique identifier of the order",
+          "x-parser-schema-id": "<anonymous-schema-1>"
+        },
+        "customerId": {
+          "type": "string",
+          "description": "Identifier of the customer, for example cust-4821",
+          "x-parser-schema-id": "<anonymous-schema-2>"
+        },
+        "item": {
+          "type": "string",
+          "description": "Product ordered",
+          "enum": [
+            "widget",
+            "gadget",
+            "gizmo",
+            "sprocket",
+            "flange",
+            "bracket",
+            "coupling",
+            "valve"
+          ],
+          "x-parser-schema-id": "<anonymous-schema-3>"
+        },
+        "amount": {
+          "type": "number",
+          "description": "Order total in the order currency",
+          "x-parser-schema-id": "<anonymous-schema-4>"
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Number of units ordered",
+          "x-parser-schema-id": "<anonymous-schema-5>"
+        },
+        "currency": {
+          "type": "string",
+          "description": "ISO 4217 currency code of the order total",
+          "enum": [
+            "USD",
+            "CAD",
+            "EUR",
+            "GBP"
+          ],
+          "x-parser-schema-id": "<anonymous-schema-6>"
+        },
+        "status": {
+          "type": "string",
+          "description": "Order status",
+          "enum": [
+            "placed",
+            "paid",
+            "shipped",
+            "delivered",
+            "cancelled"
+          ],
+          "x-parser-schema-id": "<anonymous-schema-7>"
+        },
+        "channel": {
+          "type": "string",
+          "description": "Sales channel the order came through",
+          "enum": [
+            "web",
+            "mobile",
+            "store",
+            "partner"
+          ],
+          "x-parser-schema-id": "<anonymous-schema-8>"
+        },
+        "region": {
+          "type": "string",
+          "description": "Sales region",
+          "enum": [
+            "amer",
+            "emea",
+            "apac"
+          ],
+          "x-parser-schema-id": "<anonymous-schema-9>"
+        },
+        "orderedAt": {
+          "type": "integer",
+          "description": "When the order was placed, in epoch milliseconds",
+          "x-parser-schema-id": "<anonymous-schema-10>"
+        },
+        "shippingAddress": {
+          "type": "object",
+          "description": "Where the order ships to",
+          "properties": {
+            "city": {
+              "type": "string",
+              "description": "City",
+              "x-parser-schema-id": "<anonymous-schema-12>"
+            },
+            "country": {
+              "type": "string",
+              "description": "ISO 3166-1 alpha-2 country code",
+              "x-parser-schema-id": "<anonymous-schema-13>"
+            },
+            "postalCode": {
+              "type": "string",
+              "description": "Postal or ZIP code",
+              "x-parser-schema-id": "<anonymous-schema-14>"
+            }
+          },
+          "x-parser-schema-id": "<anonymous-schema-11>"
+        }
+      },
+      "x-parser-schema-id": "Order"
+    }
+  },
+  "servers": {},
+  "info": {
+    "title": "Spark Streaming Orders",
+    "version": "0.1.0",
+    "description": "Order events for the Streaming between Solace and Databricks codelab. Publishes varied orders to the topic the codelab's source queue subscribes to, so the Solace Spark connector has realistic data to read, parse, and write to Delta."
+  },
+  "version": "2.5.0",
+  "fileName": "Spark Streaming Orders-0.1.0.json",
+  "view": "sender"
+}
