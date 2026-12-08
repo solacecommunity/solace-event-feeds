@@ -1,0 +1,248 @@
+[
+  {
+    "topic": "solace/spark/stream/orders",
+    "topicParameters": {},
+    "eventName": "Order_Placed",
+    "eventVersion": "0.1.0",
+    "messageName": "Order_Placed",
+    "hasPayload": true,
+    "payload": {
+      "orderId": {
+        "type": "string",
+        "format": "uuid",
+        "description": "Unique identifier of the order",
+        "rule": {
+          "name": "orderId",
+          "type": "string",
+          "group": "StringRules",
+          "rule": "uuid",
+          "casing": "mixed",
+          "format": "uuid",
+          "description": "Unique identifier of the order"
+        }
+      },
+      "customerId": {
+        "type": "string",
+        "description": "Identifier of the customer, for example cust-4821",
+        "rule": {
+          "name": "customerId",
+          "type": "string",
+          "description": "Identifier of the customer, for example cust-4821",
+          "group": "StringRules",
+          "rule": "fromRegExp",
+          "pattern": "cust-[1-9][0-9]{3}"
+        }
+      },
+      "item": {
+        "type": "string",
+        "description": "Product ordered",
+        "enum": [
+          "widget",
+          "gadget",
+          "gizmo",
+          "sprocket",
+          "flange",
+          "bracket",
+          "coupling",
+          "valve"
+        ],
+        "rule": {
+          "name": "item",
+          "type": "string",
+          "group": "StringRules",
+          "rule": "enum",
+          "enum": [
+            "widget",
+            "gadget",
+            "gizmo",
+            "sprocket",
+            "flange",
+            "bracket",
+            "coupling",
+            "valve"
+          ],
+          "description": "Product ordered"
+        }
+      },
+      "amount": {
+        "type": "number",
+        "description": "Order total in the order currency",
+        "rule": {
+          "name": "amount",
+          "type": "number",
+          "group": "NumberRules",
+          "rule": "float",
+          "minimum": 5,
+          "maximum": 500,
+          "fractionDigits": 2,
+          "description": "Order total in the order currency"
+        }
+      },
+      "quantity": {
+        "type": "integer",
+        "minimum": 1,
+        "description": "Number of units ordered",
+        "rule": {
+          "name": "quantity",
+          "type": "integer",
+          "group": "NumberRules",
+          "rule": "int",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Number of units ordered"
+        }
+      },
+      "currency": {
+        "type": "string",
+        "description": "ISO 4217 currency code of the order total",
+        "enum": [
+          "USD",
+          "CAD",
+          "EUR",
+          "GBP"
+        ],
+        "rule": {
+          "name": "currency",
+          "type": "string",
+          "group": "StringRules",
+          "rule": "enum",
+          "enum": [
+            "USD",
+            "CAD",
+            "EUR",
+            "GBP"
+          ],
+          "description": "ISO 4217 currency code of the order total"
+        }
+      },
+      "status": {
+        "type": "string",
+        "description": "Order status",
+        "enum": [
+          "placed",
+          "paid",
+          "shipped",
+          "delivered",
+          "cancelled"
+        ],
+        "rule": {
+          "name": "status",
+          "type": "string",
+          "group": "StringRules",
+          "rule": "enum",
+          "enum": [
+            "placed",
+            "paid",
+            "shipped",
+            "delivered",
+            "cancelled"
+          ],
+          "description": "Order status"
+        }
+      },
+      "channel": {
+        "type": "string",
+        "description": "Sales channel the order came through",
+        "enum": [
+          "web",
+          "mobile",
+          "store",
+          "partner"
+        ],
+        "rule": {
+          "name": "channel",
+          "type": "string",
+          "group": "StringRules",
+          "rule": "enum",
+          "enum": [
+            "web",
+            "mobile",
+            "store",
+            "partner"
+          ],
+          "description": "Sales channel the order came through"
+        }
+      },
+      "region": {
+        "type": "string",
+        "description": "Sales region",
+        "enum": [
+          "amer",
+          "emea",
+          "apac"
+        ],
+        "rule": {
+          "name": "region",
+          "type": "string",
+          "group": "StringRules",
+          "rule": "enum",
+          "enum": [
+            "amer",
+            "emea",
+            "apac"
+          ],
+          "description": "Sales region"
+        }
+      },
+      "orderedAt": {
+        "type": "integer",
+        "description": "When the order was placed, in epoch milliseconds",
+        "rule": {
+          "name": "orderedAt",
+          "type": "integer",
+          "description": "When the order was placed, in epoch milliseconds",
+          "group": "DateRules",
+          "rule": "timeStamp"
+        }
+      },
+      "shippingAddress": {
+        "type": "object",
+        "description": "Where the order ships to",
+        "properties": {
+          "city": {
+            "type": "string",
+            "description": "City",
+            "rule": {
+              "name": "city",
+              "type": "string",
+              "description": "City",
+              "group": "LocationRules",
+              "rule": "city"
+            }
+          },
+          "country": {
+            "type": "string",
+            "description": "ISO 3166-1 alpha-2 country code",
+            "rule": {
+              "name": "country",
+              "type": "string",
+              "description": "ISO 3166-1 alpha-2 country code",
+              "group": "LocationRules",
+              "rule": "countryCode"
+            }
+          },
+          "postalCode": {
+            "type": "string",
+            "description": "Postal or ZIP code",
+            "rule": {
+              "name": "postalCode",
+              "type": "string",
+              "description": "Postal or ZIP code",
+              "group": "LocationRules",
+              "rule": "zipCode"
+            }
+          }
+        },
+        "rule": {
+          "name": "shippingAddress",
+          "type": "object"
+        }
+      }
+    },
+    "publishSettings": {
+      "count": 0,
+      "interval": 1000,
+      "delay": 0
+    }
+  }
+]

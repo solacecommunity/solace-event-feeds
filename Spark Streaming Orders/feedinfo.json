@@ -1,0 +1,15 @@
+{
+  "version": "1.0",
+  "feedType": "asyncapi_feed",
+  "feedView": "default",
+  "name": "Spark Streaming Orders",
+  "type": "asyncapi_feed",
+  "description": "Order events for the Streaming between Solace and Databricks codelab. Publishes varied orders to the topic the codelab's source queue subscribes to, so the Solace Spark connector has realistic data to read, parse, and write to Delta.",
+  "img": "https://az-icons.com/images/azure-databricks/icon.svg",
+  "contributor": "Jamieson Walker",
+  "github": "Chaymee",
+  "domain": "Demo",
+  "tags": "databricks, spark, structured streaming, delta, orders, retail, codelab, analytics",
+  "lastUpdated": "2026-12-07T19:24:10.110Z",
+  "contributed": true
+}
