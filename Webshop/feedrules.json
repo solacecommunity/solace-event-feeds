@@ -339,6 +339,23 @@
         }
       }
     },
+    "mappings": [
+      {
+        "type": "Topic Parameter",
+        "source": {
+          "type": "Payload Parameter",
+          "name": "orderId",
+          "fieldName": "orderId",
+          "fieldType": "string"
+        },
+        "target": {
+          "type": "Topic Parameter",
+          "name": "orderId",
+          "fieldName": "orderId",
+          "fieldType": "string"
+        }
+      }
+    ],
     "eventName": "Order Placed",
     "eventVersion": "0.1.0",
     "messageName": "Order_Placed",
@@ -359,17 +376,40 @@
         }
       },
       "orderId": {
-        "format": "uuid",
-        "description": "Unique identifier of the placed order",
+        "description": "Identifier of the placed order, drawn from a bounded working set of order ids so the order can be correlated across its lifecycle (placement, cancellation, return)",
         "type": "string",
         "rule": {
           "name": "orderId",
           "type": "string",
           "group": "StringRules",
-          "rule": "uuid",
-          "casing": "mixed",
-          "format": "uuid",
-          "description": "Unique identifier of the placed order"
+          "rule": "enum",
+          "enum": [
+            "ORD-1001",
+            "ORD-1002",
+            "ORD-1003",
+            "ORD-1004",
+            "ORD-1005",
+            "ORD-1006",
+            "ORD-1007",
+            "ORD-1008",
+            "ORD-1009",
+            "ORD-1010",
+            "ORD-1011",
+            "ORD-1012",
+            "ORD-1013",
+            "ORD-1014",
+            "ORD-1015",
+            "ORD-1016",
+            "ORD-1017",
+            "ORD-1018",
+            "ORD-1019",
+            "ORD-1020",
+            "ORD-1021",
+            "ORD-1022",
+            "ORD-1023",
+            "ORD-1024"
+          ],
+          "description": "Identifier of the placed order, drawn from a bounded working set of order ids so the order can be correlated across its lifecycle (placement, cancellation, return)"
         }
       },
       "shippingMethod": {
@@ -568,23 +608,63 @@
         }
       }
     },
+    "mappings": [
+      {
+        "type": "Topic Parameter",
+        "source": {
+          "type": "Payload Parameter",
+          "name": "orderId",
+          "fieldName": "orderId",
+          "fieldType": "string"
+        },
+        "target": {
+          "type": "Topic Parameter",
+          "name": "orderId",
+          "fieldName": "orderId",
+          "fieldType": "string"
+        }
+      }
+    ],
     "eventName": "Order Cancelled",
     "eventVersion": "0.1.0",
     "messageName": "Order_Cancelled",
     "hasPayload": true,
     "payload": {
       "orderId": {
-        "format": "uuid",
-        "description": "Unique identifier of the cancelled order",
+        "description": "Identifier of the cancelled order; references an order from the same bounded working set as Order Placed, so the cancellation correlates to its placement",
         "type": "string",
         "rule": {
           "name": "orderId",
           "type": "string",
           "group": "StringRules",
-          "rule": "uuid",
-          "casing": "mixed",
-          "format": "uuid",
-          "description": "Unique identifier of the cancelled order"
+          "rule": "enum",
+          "enum": [
+            "ORD-1001",
+            "ORD-1002",
+            "ORD-1003",
+            "ORD-1004",
+            "ORD-1005",
+            "ORD-1006",
+            "ORD-1007",
+            "ORD-1008",
+            "ORD-1009",
+            "ORD-1010",
+            "ORD-1011",
+            "ORD-1012",
+            "ORD-1013",
+            "ORD-1014",
+            "ORD-1015",
+            "ORD-1016",
+            "ORD-1017",
+            "ORD-1018",
+            "ORD-1019",
+            "ORD-1020",
+            "ORD-1021",
+            "ORD-1022",
+            "ORD-1023",
+            "ORD-1024"
+          ],
+          "description": "Identifier of the cancelled order; references an order from the same bounded working set as Order Placed, so the cancellation correlates to its placement"
         }
       },
       "cancellationReason": {
@@ -768,17 +848,40 @@
         }
       },
       "orderId": {
-        "format": "uuid",
-        "description": "Identifier of the order this return relates to",
+        "description": "Identifier of the order this return relates to; references an order from the same bounded working set as Order Placed, so the return correlates to its placement",
         "type": "string",
         "rule": {
           "name": "orderId",
           "type": "string",
           "group": "StringRules",
-          "rule": "uuid",
-          "casing": "mixed",
-          "format": "uuid",
-          "description": "Identifier of the order this return relates to"
+          "rule": "enum",
+          "enum": [
+            "ORD-1001",
+            "ORD-1002",
+            "ORD-1003",
+            "ORD-1004",
+            "ORD-1005",
+            "ORD-1006",
+            "ORD-1007",
+            "ORD-1008",
+            "ORD-1009",
+            "ORD-1010",
+            "ORD-1011",
+            "ORD-1012",
+            "ORD-1013",
+            "ORD-1014",
+            "ORD-1015",
+            "ORD-1016",
+            "ORD-1017",
+            "ORD-1018",
+            "ORD-1019",
+            "ORD-1020",
+            "ORD-1021",
+            "ORD-1022",
+            "ORD-1023",
+            "ORD-1024"
+          ],
+          "description": "Identifier of the order this return relates to; references an order from the same bounded working set as Order Placed, so the return correlates to its placement"
         }
       },
       "itemsReturned": {
