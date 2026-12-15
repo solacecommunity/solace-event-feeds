@@ -1,6 +1,11 @@
 [
   {
     "name": "Point_of_Sale_System",
+    "eventCount": 1,
+    "entityKey": "orderId",
+    "topics": [
+      "acmeRetail/storeOps/retailOrder/{retailOrderVerb}/v1/{storeLocation}/{customerId}/{orderId}"
+    ],
     "description": "Commercial off-the-shelf (COTS) Point of Sale (PoS) system that serves checkout areas for all stores within acme-retail.   Receives Product events from supply chain management domain to allow for price updates and restrictions on purchases.  Emits Retail Order events that allow for analytics and supply chain management decisions.",
     "img": "https://cdn-icons-png.flaticon.com/512/641/641813.png",
     "type": "asyncapi_feed",
@@ -12,6 +17,15 @@
   },
   {
     "name": "Webshop",
+    "eventCount": 5,
+    "entityKey": "orderId",
+    "topics": [
+      "acme/sales/cart/abandoned/v1/{country}/{device}",
+      "acme/customer/account/registered/v1/{country}/{accountId}",
+      "acme/sales/order/placed/v1/{country}/{channel}/{orderId}",
+      "acme/sales/order/cancelled/v1/{country}/{channel}/{orderId}",
+      "acme/sales/return/requested/v1/{country}/{channel}/{reason}"
+    ],
     "description": "Retail webshop application publishing events across the customer purchase lifecycle - from cart abandonment through order placement, cancellation, and returns - enabling downstream order management, fulfillment, and customer analytics use cases.",
     "img": "https://raw.githubusercontent.com/microsoft/fluentui-emoji/main/assets/Shopping%20bags/Color/shopping_bags_color.svg",
     "type": "asyncapi_feed",
@@ -60,6 +74,11 @@
   {
     "type": "asyncapi_feed",
     "name": "Fraud Detection",
+    "eventCount": 1,
+    "entityKey": "accountID",
+    "topics": [
+      "acmebank/solace/fraud/detected/v1/{accountID}/{transactionID}/{amount}"
+    ],
     "description": "Application which scans and detects fradulent transactions in a banking domain",
     "img": "https://cdn-icons-png.flaticon.com/512/1671/1671618.png",
     "contributor": "Hari-Rangarajan-Solace",
@@ -72,6 +91,11 @@
   {
     "type": "asyncapi_feed",
     "name": "Shipping Service",
+    "eventCount": 1,
+    "entityKey": "orderId",
+    "topics": [
+      "acmeretail/onlineservices/order/shipped/v1/{regionId}/{orderId}"
+    ],
     "description": "A streaming service leveraging the solace Streams API. This service reacts to orders as they are created, updating the Shipping topic as notifications are received from the delivery company",
     "img": "https://cdn-icons-png.flaticon.com/512/411/411712.png",
     "contributor": "Tamimi",
@@ -84,6 +108,15 @@
   {
     "type": "asyncapi_feed",
     "name": "Core Banking",
+    "eventCount": 5,
+    "entityKey": "transactionID",
+    "topics": [
+      "acmebank/solace/core/deposit/v1/{currency}/{amount}/{transactionID}",
+      "acmebank/solace/core/payment/creditCard/paid/v1/{currency}/{amount}/{transactionID}",
+      "acmebank/solace/core/withdrawal/v1/{currency}/{amount}/{transactionID}",
+      "acmebank/solace/core/payment/loan/paid/v1/{currency}/{amount}/{transactionID}",
+      "acmebank/solace/core/transfer/v1/{currency}/{amount}/{transactionID}"
+    ],
     "description": "The Core Banking Application processes all transactions across bank accounts and automatically publishes the relevant event for each transaction. It ensures seamless, real-time management of all financial activities, enhancing operational efficiency and system integration",
     "img": "https://cdn-icons-png.flaticon.com/512/3635/3635995.png",
     "contributor": "Hari-Rangarajan-Solace",
@@ -96,6 +129,12 @@
   {
     "type": "asyncapi_feed",
     "name": "Oracle GoldenGate Streaming",
+    "eventCount": 2,
+    "entityKey": "ORDER_ID",
+    "topics": [
+      "acmeretail/oracleRetailOrder/INSERT/V1/{CHANNEL}/{SALES_REP_ID}/{ORDER_ID}",
+      "acmeretail/oracleRetailOrder/UPDATE/V1/{ORDER_ID}/{STATE}"
+    ],
     "description": "Simulating Oracle Goldengate CDC capture of Orders",
     "img": "https://cdn-icons-png.flaticon.com/512/6762/6762417.png",
     "contributor": "Alessandro Cagnetti",
@@ -148,6 +187,17 @@
     "type": "asyncapi_feed",
     "feedView": "default",
     "name": "F1 Telematics",
+    "eventCount": 7,
+    "entityKey": "carID",
+    "topics": [
+      "f1/telematics/car/fuelFlowRate/v1/{carID}/{flowRate}",
+      "f1/telematics/car/batteryStatus/v1/{carID}/{batteryLevel}",
+      "f1/telematics/car/speedExceed/v1/{cardID}/{speed}",
+      "f1/telematics/car/tirePressures/v1/{carID}/{pressure}",
+      "f1/telematics/car/engineRPM/v1/{carID}/{rpm}",
+      "f1/telematics/car/locationUpdate/v1/{carID}/{latitude}/{longitude}",
+      "f1/telematics/car/diagnosticAlert/v1/{carID}"
+    ],
     "description": "This application is responsible for collecting real-time data from the car's sensors. It publishes events such as location updates, speed exceedances, battery status, and diagnostic alerts. The application ensures the continuous flow of data to the team's monitoring systems, allowing for quick response to any issues.",
     "img": "https://cdn-icons-png.flaticon.com/512/683/683084.png",
     "contributor": "Tamimi AlTamimi",
@@ -160,6 +210,15 @@
   {
     "type": "asyncapi_feed",
     "name": "Omnichannel-Feed",
+    "eventCount": 5,
+    "entityKey": "store_id/product_id",
+    "topics": [
+      "showcase/bricksandmortar/v1/retailstores/{store_id}/stock/outofstock/{product_id}",
+      "showcase/bricksandmortar/v1/customers/{customer_id}/picktocollect/orders/{order_id}",
+      "showcase/bricksandmortar/v1/customers/{customer_id}/picktocollect/orders/{order_id}/status/{status_name}",
+      "showcase/bricksandmortar/v1/retailstores/{store_id}/stock/level/{product_id}",
+      "showcase/bricksandmortar/v1/retailstores/{store_id}/stock/backinstock/{product_id}"
+    ],
     "description": "Simulates stock level events form stores and order events relevant for Omni Channel use cases such as 'click and collect'",
     "img": "https://cdn-icons-png.flaticon.com/512/2525/2525024.png",
     "contributor": "Swen@Solace",
@@ -226,6 +285,16 @@
     "domain": "Finance",
     "tags": "capital markets, market data, stocks, crypto, fx, tickers, wall street, prices, quotes, trades",
     "name": "Multi-Asset-Market-Data",
+    "eventCount": 6,
+    "entityKey": "symbol/pair",
+    "topics": [
+      "marketData/EQ/quotes/L1/v1/{region}/{exchange}/{symbol}",
+      "marketData/EQ/trades/v1/{region}/{exchange}/{symbol}",
+      "marketData/FX/quotes/L1/v1/{venue}/{pair}",
+      "marketData/FX/trades/v1/{venue}/{pair}",
+      "marketData/CRYPTO/quotes/L1/v1/{exchange}/{pair}",
+      "marketData/CRYPTO/trades/v1/{exchange}/{pair}"
+    ],
     "lastUpdated": "2026-04-23T21:56:53.262Z",
     "contributed": true
   },
